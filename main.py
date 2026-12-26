@@ -8,11 +8,9 @@ def solve_instance(n, clauses):
     """clauses: list of (a, b) literal pairs. Returns assignment list of 0/1 or None."""
     N = 2 * n
     g = [[] for _ in range(N)]
-    def nid(lit):
-        v = abs(lit) - 1
-        return 2 * v if lit > 0 else 2 * v + 1
     for a, b in clauses:
-        na, nb = nid(a), nid(b)
+        na = 2 * (abs(a) - 1) + (a < 0)
+        nb = 2 * (abs(b) - 1) + (b < 0)
         g[na ^ 1].append(nb)
         g[nb ^ 1].append(na)
 
