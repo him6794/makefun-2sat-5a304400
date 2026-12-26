@@ -23,8 +23,9 @@ def solve_instance(n, nums, pos, m):
     comp = [-1] * N
     counter = 0
     label = 0
+    _idx = index; _low = low; _on = onstk; _stk = stk; _comp = comp
     for s in range(N):
-        if index[s] >= 0:
+        if _idx[s] >= 0:
             continue
         w_nodes = [s]
         w_ci = [0]
@@ -32,34 +33,34 @@ def solve_instance(n, nums, pos, m):
             node = w_nodes[-1]
             ci = w_ci[-1]
             if ci == 0:
-                index[node] = low[node] = counter
+                _idx[node] = _low[node] = counter
                 counter += 1
-                stk.append(node)
-                onstk[node] = 1
+                _stk.append(node)
+                _on[node] = 1
             nbrs = g[node]
             ln = len(nbrs)
             while ci < ln:
                 nxt = nbrs[ci]
                 ci += 1
-                if index[nxt] < 0:
+                if _idx[nxt] < 0:
                     w_ci[-1] = ci
                     w_nodes.append(nxt)
                     w_ci.append(0)
                     break
-                if onstk[nxt] and index[nxt] < low[node]:
-                    low[node] = index[nxt]
+                if _on[nxt] and _idx[nxt] < _low[node]:
+                    _low[node] = _idx[nxt]
             else:
                 w_nodes.pop()
                 w_ci.pop()
                 if w_nodes:
                     parent = w_nodes[-1]
-                    if low[node] < low[parent]:
-                        low[parent] = low[node]
-                if low[node] == index[node]:
+                    if _low[node] < _low[parent]:
+                        _low[parent] = _low[node]
+                if _low[node] == _idx[node]:
                     while True:
-                        w = stk.pop()
-                        onstk[w] = 0
-                        comp[w] = label
+                        w = _stk.pop()
+                        _on[w] = 0
+                        _comp[w] = label
                         if w == node:
                             break
                     label += 1
