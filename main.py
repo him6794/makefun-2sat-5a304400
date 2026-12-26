@@ -26,41 +26,45 @@ def solve_instance(n, nums, pos, m):
     for s in range(N):
         if index[s] >= 0:
             continue
-        work = [(s, 0)]
-        while work:
-            node, ci = work[-1]
+        w_nodes = [s]
+        w_ci = [0]
+        while w_nodes:
+            node = w_nodes[-1]
+            ci = w_ci[-1]
             if ci == 0:
                 index[node] = low[node] = counter
                 counter += 1
                 stk.append(node)
                 onstk[node] = 1
-            recurse = False
             nbrs = g[node]
             while ci < len(nbrs):
                 nxt = nbrs[ci]
                 ci += 1
                 if index[nxt] < 0:
-                    work[-1] = (node, ci)
-                    work.append((nxt, 0))
-                    recurse = True
+                    w_ci[-1] = ci
+                    w_nodes.append(nxt)
+                    w_ci.append(0)
                     break
                 if onstk[nxt] and index[nxt] < low[node]:
                     low[node] = index[nxt]
-            if recurse:
+            else:
+                w_nodes.pop()
+                w_ci.pop()
+                if w_nodes:
+                    parent = w_nodes[-1]
+                    if low[node] < low[parent]:
+                        low[parent] = low[node]
+                if low[node] == index[node]:
+                    while True:
+                        w = stk.pop()
+                        onstk[w] = 0
+                        comp[w] = label
+                        if w == node:
+                            break
+                    label += 1
                 continue
-            work.pop()
-            if work:
-                parent = work[-1][0]
-                if low[node] < low[parent]:
-                    low[parent] = low[node]
-            if low[node] == index[node]:
-                while True:
-                    w = stk.pop()
-                    onstk[w] = 0
-                    comp[w] = label
-                    if w == node:
-                        break
-                label += 1
+            # descended into a child: resume this frame later
+            continue
 
     assign = [0] * n
     for v in range(n):
