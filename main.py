@@ -4,11 +4,12 @@
 import os, sys
 
 
-def solve_instance(n, clauses):
-    """clauses: list of (a, b) literal pairs. Returns assignment list of 0/1 or None."""
+def solve_instance(n, nums, pos, m):
+    """Read m clause pairs from nums[pos:]; returns (assignment or None, new pos)."""
     N = 2 * n
     g = [[] for _ in range(N)]
-    for a, b in clauses:
+    for _ in range(m):
+        a = nums[pos]; b = nums[pos + 1]; pos += 2
         na = 2 * (abs(a) - 1) + (a < 0)
         nb = 2 * (abs(b) - 1) + (b < 0)
         g[na ^ 1].append(nb)
@@ -65,12 +66,12 @@ def solve_instance(n, clauses):
     for v in range(n):
         ct, cf = comp[2 * v], comp[2 * v + 1]
         if ct == cf:
-            return None
+            return None, pos
         # Components are emitted in topological order of the original graph
         # (first = source SCC); the variable is true when its true-literal
         # component comes after its false-literal component.
         assign[v] = 1 if ct < cf else 0
-    return assign
+    return assign, pos
 
 
 def solve_text(data):
@@ -83,11 +84,7 @@ def solve_text(data):
     for _ in range(t):
         n, m = nums[pos], nums[pos + 1]
         pos += 2
-        clauses = []
-        for _ in range(m):
-            clauses.append((nums[pos], nums[pos + 1]))
-            pos += 2
-        res = solve_instance(n, clauses)
+        res, pos = solve_instance(n, nums, pos, m)
         if res is None:
             out.append("UNSAT")
         else:
