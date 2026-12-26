@@ -37,7 +37,8 @@ def solve_instance(n, nums, pos, m):
                 stk.append(node)
                 onstk[node] = 1
             nbrs = g[node]
-            while ci < len(nbrs):
+            ln = len(nbrs)
+            while ci < ln:
                 nxt = nbrs[ci]
                 ci += 1
                 if index[nxt] < 0:
