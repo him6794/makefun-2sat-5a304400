@@ -10,8 +10,8 @@ def solve_instance(n, nums, pos, m):
     g = [[] for _ in range(N)]
     for _ in range(m):
         a = nums[pos]; b = nums[pos + 1]; pos += 2
-        na = 2 * (abs(a) - 1) + (a < 0)
-        nb = 2 * (abs(b) - 1) + (b < 0)
+        na = 2 * a - 2 if a > 0 else -2 * a - 1
+        nb = 2 * b - 2 if b > 0 else -2 * b - 1
         g[na ^ 1].append(nb)
         g[nb ^ 1].append(na)
 
