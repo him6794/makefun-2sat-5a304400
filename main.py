@@ -15,7 +15,8 @@ def solve_instance(n, nums, pos, m):
         g[na ^ 1].append(nb)
         g[nb ^ 1].append(na)
 
-    # Iterative Tarjan SCC on g only.
+    # Recursive Tarjan SCC on g only.
+    sys.setrecursionlimit(1000000)
     index = [-1] * N
     low = [0] * N
     onstk = bytearray(N)
@@ -23,51 +24,30 @@ def solve_instance(n, nums, pos, m):
     comp = [-1] * N
     counter = 0
     label = 0
-    _idx = index; _low = low; _on = onstk; _stk = stk; _comp = comp; _g = g
-    _spop = _stk.pop
-    for s in range(N):
-        if _idx[s] >= 0:
-            continue
-        w_nodes = [s]
-        w_ci = [0]
-        while w_nodes:
-            node = w_nodes[-1]
-            ci = w_ci[-1]
-            if ci == 0:
-                _idx[node] = _low[node] = counter
-                counter += 1
-                _stk.append(node)
-                _on[node] = 1
-            nbrs = _g[node]
-            ln = len(nbrs)
-            while ci < ln:
-                nxt = nbrs[ci]
-                ci += 1
-                if _idx[nxt] < 0:
-                    w_ci[-1] = ci
-                    w_nodes.append(nxt)
-                    w_ci.append(0)
+    def strongconnect(v):
+        nonlocal counter, label
+        index[v] = low[v] = counter
+        counter += 1
+        stk.append(v)
+        onstk[v] = 1
+        for w in g[v]:
+            if index[w] < 0:
+                strongconnect(w)
+                if low[w] < low[v]:
+                    low[v] = low[w]
+            elif onstk[w] and index[w] < low[v]:
+                low[v] = index[w]
+        if low[v] == index[v]:
+            while True:
+                w = stk.pop()
+                onstk[w] = 0
+                comp[w] = label
+                if w == v:
                     break
-                if _on[nxt] and _idx[nxt] < _low[node]:
-                    _low[node] = _idx[nxt]
-            else:
-                w_nodes.pop()
-                w_ci.pop()
-                if w_nodes:
-                    parent = w_nodes[-1]
-                    if _low[node] < _low[parent]:
-                        _low[parent] = _low[node]
-                if _low[node] == _idx[node]:
-                    while True:
-                        w = _spop()
-                        _on[w] = 0
-                        _comp[w] = label
-                        if w == node:
-                            break
-                    label += 1
-                continue
-            # descended into a child: resume this frame later
-            continue
+            label += 1
+    for s in range(N):
+        if index[s] < 0:
+            strongconnect(s)
 
     assign = [0] * n
     for v in range(n):
