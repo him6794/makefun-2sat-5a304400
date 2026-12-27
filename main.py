@@ -24,6 +24,7 @@ def solve_instance(n, nums, pos, m):
     counter = 0
     label = 0
     _idx = index; _low = low; _on = onstk; _stk = stk; _comp = comp; _g = g
+    _spop = _stk.pop
     for s in range(N):
         if _idx[s] >= 0:
             continue
@@ -58,7 +59,7 @@ def solve_instance(n, nums, pos, m):
                         _low[parent] = _low[node]
                 if _low[node] == _idx[node]:
                     while True:
-                        w = _stk.pop()
+                        w = _spop()
                         _on[w] = 0
                         _comp[w] = label
                         if w == node:
