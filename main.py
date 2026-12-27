@@ -23,7 +23,7 @@ def solve_instance(n, nums, pos, m):
     comp = [-1] * N
     counter = 0
     label = 0
-    _idx = index; _low = low; _on = onstk; _stk = stk; _comp = comp
+    _idx = index; _low = low; _on = onstk; _stk = stk; _comp = comp; _g = g
     for s in range(N):
         if _idx[s] >= 0:
             continue
@@ -37,7 +37,7 @@ def solve_instance(n, nums, pos, m):
                 counter += 1
                 _stk.append(node)
                 _on[node] = 1
-            nbrs = g[node]
+            nbrs = _g[node]
             ln = len(nbrs)
             while ci < ln:
                 nxt = nbrs[ci]
