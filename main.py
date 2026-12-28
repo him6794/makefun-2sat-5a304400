@@ -24,19 +24,19 @@ def solve_instance(n, nums, pos, m):
     comp = [-1] * N
     counter = 0
     label = 0
-    def strongconnect(v):
+    def strongconnect(v, _g=g, _idx=index, _low=low, _stk=stk, _on=onstk):
         nonlocal counter, label
-        index[v] = low[v] = counter
+        _idx[v] = _low[v] = counter
         counter += 1
-        stk.append(v)
-        onstk[v] = 1
-        for w in g[v]:
-            if index[w] < 0:
+        _stk.append(v)
+        _on[v] = 1
+        for w in _g[v]:
+            if _idx[w] < 0:
                 strongconnect(w)
-                if low[w] < low[v]:
-                    low[v] = low[w]
-            elif onstk[w] and index[w] < low[v]:
-                low[v] = index[w]
+                if _low[w] < _low[v]:
+                    _low[v] = _low[w]
+            elif _on[w] and _idx[w] < _low[v]:
+                _low[v] = _idx[w]
         if low[v] == index[v]:
             while True:
                 w = stk.pop()
