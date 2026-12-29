@@ -38,12 +38,13 @@ def solve_instance(n, nums, pos, m):
             elif _on[w] and _idx[w] < _low[v]:
                 _low[v] = _idx[w]
         if _low[v] == _idx[v]:
-            while True:
+            w = _stk.pop()
+            _on[w] = 0
+            _comp[w] = label
+            while w != v:
                 w = _stk.pop()
                 _on[w] = 0
                 _comp[w] = label
-                if w == v:
-                    break
             label += 1
     for s in range(N):
         if index[s] < 0:
