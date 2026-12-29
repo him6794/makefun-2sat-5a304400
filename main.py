@@ -8,12 +8,16 @@ def solve_instance(n, nums, pos, m):
     """Read m clause pairs from nums[pos:]; returns (assignment or None, new pos)."""
     N = 2 * n
     g = [[] for _ in range(N)]
+    lit = [0] * (2 * n + 1)
+    for v in range(1, n + 1):
+        lit[v] = 2 * v - 2
+        lit[-v] = 2 * v - 1
+    _nums = nums; _lit = lit; _g = g
     for _ in range(m):
-        a = nums[pos]; b = nums[pos + 1]; pos += 2
-        na = 2 * a - 2 if a > 0 else -2 * a - 1
-        nb = 2 * b - 2 if b > 0 else -2 * b - 1
-        g[na ^ 1].append(nb)
-        g[nb ^ 1].append(na)
+        a = _nums[pos]; b = _nums[pos + 1]; pos += 2
+        na = _lit[a]; nb = _lit[b]
+        _g[na ^ 1].append(nb)
+        _g[nb ^ 1].append(na)
 
     # Recursive Tarjan SCC on g only.
     sys.setrecursionlimit(1000000)
