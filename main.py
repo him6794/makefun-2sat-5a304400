@@ -24,7 +24,7 @@ def solve_instance(n, nums, pos, m):
     comp = [-1] * N
     counter = 0
     label = 0
-    def strongconnect(v, _g=g, _idx=index, _low=low, _stk=stk, _on=onstk):
+    def strongconnect(v, _g=g, _idx=index, _low=low, _stk=stk, _on=onstk, _comp=comp):
         nonlocal counter, label
         _idx[v] = _low[v] = counter
         counter += 1
@@ -37,11 +37,11 @@ def solve_instance(n, nums, pos, m):
                     _low[v] = _low[w]
             elif _on[w] and _idx[w] < _low[v]:
                 _low[v] = _idx[w]
-        if low[v] == index[v]:
+        if _low[v] == _idx[v]:
             while True:
-                w = stk.pop()
-                onstk[w] = 0
-                comp[w] = label
+                w = _stk.pop()
+                _on[w] = 0
+                _comp[w] = label
                 if w == v:
                     break
             label += 1
